@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Juego de memoria para emparejar cuerpos del sistema solar con sus caracteristicas cientificas."
+    />
+    <title>Guerra de Planetas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!--
+      THESIS: Un juego de memoria convierte la clasificacion del sistema solar en duelos rapidos de evidencia, no en una lista de nombres.
+      OWN-WORLD: Aula de control espacial con tablero compacto, colores de familias planetarias y cartas tactiles de alto contraste.
+      STORY: El estudiante elige tamano, revela cartas, une cuerpo y pista cientifica, y mide aciertos contra intentos y tiempo.
+      FIRST VIEWPORT: Panel de mando a la izquierda, tablero dominante a la derecha, estado siempre visible y reinicio inmediato.
+      FORM: Operate, code-led, juego de mesa digital para tablet; FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
+    -->
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Panel de juego">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <h1>Guerra de Planetas</h1>
+            <p>Encuentra la pareja: cuerpo celeste + pista cientifica.</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Jugador</span>
+          <input id="playerName" maxlength="18" autocomplete="off" placeholder="Nombre" />
+        </label>
+
+        <div class="segmented" role="group" aria-label="Tamano del tablero">
+          <button class="segment" type="button" data-size="8">8x8</button>
+          <button class="segment is-active" type="button" data-size="10">10x10</button>
+          <button class="segment" type="button" data-size="12">12x12</button>
+        </div>
+
+        <div class="actions">
+          <button id="newGameButton" class="primary-action" type="button">Nuevo juego</button>
+          <button id="peekButton" class="secondary-action" type="button">Vista 3 s</button>
+        </div>
+
+        <dl class="score-grid" aria-label="Marcador">
+          <div>
+            <dt>Parejas</dt>
+            <dd><span id="matchesCount">0</span>/<span id="totalPairs">32</span></dd>
+          </div>
+          <div>
+            <dt>Intentos</dt>
+            <dd id="attemptsCount">0</dd>
+          </div>
+          <div>
+            <dt>Racha</dt>
+            <dd id="streakCount">0</dd>
+          </div>
+          <div>
+            <dt>Tiempo</dt>
+            <dd id="timerText">00:00</dd>
+          </div>
+        </dl>
+
+        <div class="rule-box">
+          <strong>Regla de aula</strong>
+          <p>La pareja es valida si el planeta o cuerpo coincide con su caracteristica real.</p>
+        </div>
+
+        <section class="leaderboard" aria-label="Mejores puntajes">
+          <div class="section-title">
+            <h2>Ranking local</h2>
+            <button id="clearScoresButton" type="button" aria-label="Borrar ranking">Borrar</button>
+          </div>
+          <ol id="leaderboardList"></ol>
+        </section>
+      </section>
+
+      <section class="play-area" aria-label="Tablero de cartas">
+        <div class="board-header">
+          <div>
+            <h2 id="roundTitle">Modo 10x10</h2>
+            <p id="roundHint">Toca dos cartas. Si son pareja, las ganas.</p>
+          </div>
+          <div class="status-pill" id="statusText" role="status" aria-live="polite">Listo</div>
+        </div>
+
+        <div id="gameBoard" class="game-board size-10" aria-label="Cartas del juego"></div>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <button class="memory-card" type="button">
+        <span class="card-face card-back">
+          <span class="orbit-lines" aria-hidden="true"></span>
+          <span class="back-label">Guerra</span>
+        </span>
+        <span class="card-face card-front">
+          <span class="card-kind"></span>
+          <span class="planet-chip" aria-hidden="true"></span>
+          <span class="card-title"></span>
+          <span class="card-text"></span>
+        </span>
+      </button>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "guerra-de-planetas",
+  "version": "1.0.0",
+  "description": "Juego de memoria de planetas y caracteristicas del sistema solar para aula.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "educacion",
+    "sistema-solar",
+    "memoria",
+    "ciencias"
+  ],
+  "license": "MIT"
+}
